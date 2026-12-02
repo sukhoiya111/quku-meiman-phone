@@ -1,10 +1,10 @@
-// 美漫大世界 · 手机面板 v0.2.42（桌面＋App 形态）
+// 漫威大世界 · 手机面板 v0.2.43（桌面＋App 形态）
 // 一期三应用扩展为九应用：📋人物 🌍世界 ⚔️战斗 📈加点 🎒背包 📇联系人 📅事件 📜日志 ⚙️设置
 // 架构不变＝第二作用域：DOM 注入顶层文档（根带 mm-scope），动作全走引擎 data-mm-a 委托，本体零引擎逻辑复制。
 // 数据面：__mmPhone桥（读玩家状态/四维池/渲染变量管理/本卡）。手机自有动作一律 data-ph-a 前缀。
 (function () {
   'use strict';
-  const TAG = '[美漫·手机]';
+  const TAG = '[漫威·手机]';
   const topDoc = (window.parent && window.parent.document) ? window.parent.document : document;
   const topWin = window.parent || window;
   // 幂等重建（v0.1.1）：旧 FAB/root/style 一律移除后再创建——文档对象可能被整体替换，early-return 会留尸体
@@ -294,7 +294,7 @@
   const SVG电池 = '<svg width="23" height="11" viewBox="0 0 23 11"><rect x="0.5" y="0.5" width="19" height="10" rx="3" fill="none" stroke="currentColor" opacity=".45"/><rect x="2" y="2" width="14.5" height="7" rx="1.8" fill="currentColor"/><path d="M21 3.4v4.2a2.1 2.1 0 0 0 0-4.2Z" fill="currentColor" opacity=".45"/></svg>';
   root.innerHTML = [
     '<div id="mmPhoneHead"><span class="st">' + SVG信号 + SVGwifi + SVG电池 + '<span class="btp">87%</span></span><span class="ph-x" data-ph-a="ph-close" title="收起">✕</span><span id="mmPhIsland"></span></div>',
-    '<div id="mmPhAppbar"><span class="bk" data-ph-a="ph-home" style="display:none">‹</span><span class="t" id="mmPhTitle">美漫 · 手机</span></div>',
+    '<div id="mmPhAppbar"><span class="bk" data-ph-a="ph-home" style="display:none">‹</span><span class="t" id="mmPhTitle">漫威 · 手机</span></div>',
     '<div id="mmPhScreenWrap">',
     '<div id="mmPhoneScreen">',
     '  <div id="mmDesktop">',
@@ -458,7 +458,7 @@
   fab.id = 'mmPhoneFab';
   fab.innerHTML = '📱<span class="fabdg" id="mmPhFabBdg" style="display:none"></span>';
   // v0.2.11：开关改由拖动系统的合成 tap 直呼（不再挂 data-ph-a——顶层捕获委托会先于 armSuppress 执行＝tap＋委托双跳净零）
-  fab.title = '美漫手机';
+  fab.title = '漫威手机';
   topDoc.body.appendChild(fab);
 
   // v0.2.11 悬浮球拖动＝批条拖动系统整段移植（驾驶员 2026-11-12 令照抄）：
@@ -615,7 +615,7 @@
     组件显隐(true);
     appbar.style.display = 'none';
     headBk.style.display = 'none';
-    headTitle.textContent = '美漫 · 手机';
+    headTitle.textContent = '漫威 · 手机';
     fill人物(); fill世界(); fill战斗(); // 桌面三组件刷新（回桌面必经路径）
   }
   topDoc.addEventListener('click', ev => {
@@ -634,7 +634,7 @@
       topWin.__mmPhone调试.收到 = (topWin.__mmPhone调试.收到 || 0) + 1;
       const a = b.getAttribute('data-ph-a');
       const 桥 = topWin.__mmPhone桥;
-      if (桥 && 桥.本卡 && !桥.本卡()) { try { topWin.toastr ? topWin.toastr.info('切到「美漫大世界」后再打开手机。', '美漫 · 手机') : 0; } catch (_) { } return; }
+      if (桥 && 桥.本卡 && !桥.本卡()) { try { topWin.toastr ? topWin.toastr.info('切到「漫威大世界」后再打开手机。', '漫威 · 手机') : 0; } catch (_) { } return; }
       if (a === 'ph-toggle') { root.style.display === 'flex' ? 收起() : (root.style.display = 'flex', 回桌面(), fill全部()); }
       else if (a === 'ph-close') { 收起(); }
       else if (a === 'ph-home' || a === 'ph-gohome') { 回桌面(); } // ph-gohome＝底部 Home 条（避免与导航栏返回键同名，探针选择器保持唯一命中）
@@ -648,16 +648,16 @@
       else if (a === 'ph-refresh') { 当前app ? 开app(当前app) : fill全部(); }
       else if (a === 'ph-chat') { 开聊天页(b.getAttribute('data-ph-k') || ''); } // v3.53c 联系人卡「私聊」入口
       else if (a === 'ph-chatsend') { 发私信流程(); }
-      else if (a === 'sched-add') { const d = topDoc.getElementById('mmSchedD'), t = topDoc.getElementById('mmSchedT'); const dv = ((d && d.value) || '').trim() || '待定', tv = ((t && t.value) || '').trim(); if (!tv) { try { topWin.toastr ? topWin.toastr.info('先写要做什么。', '美漫 · 日程') : 0; } catch (_) { } return; } Promise.resolve(桥.日程增(dv, tv, '', '手动')).then(r => { if (r && r.err) { try { topWin.toastr ? topWin.toastr.warning(r.err, '美漫 · 日程') : 0; } catch (_) { } } if (d) d.value = ''; if (t) t.value = ''; fill日程(); }); }
+      else if (a === 'sched-add') { const d = topDoc.getElementById('mmSchedD'), t = topDoc.getElementById('mmSchedT'); const dv = ((d && d.value) || '').trim() || '待定', tv = ((t && t.value) || '').trim(); if (!tv) { try { topWin.toastr ? topWin.toastr.info('先写要做什么。', '漫威 · 日程') : 0; } catch (_) { } return; } Promise.resolve(桥.日程增(dv, tv, '', '手动')).then(r => { if (r && r.err) { try { topWin.toastr ? topWin.toastr.warning(r.err, '漫威 · 日程') : 0; } catch (_) { } } if (d) d.value = ''; if (t) t.value = ''; fill日程(); }); }
       else if (a === 'sched-del') { Promise.resolve(桥.日程操作('del', b.getAttribute('data-i'))).then(() => fill日程()); }
       else if (a === 'sched-done') { Promise.resolve(桥.日程操作('done', b.getAttribute('data-i'))).then(() => fill日程()); }
       else if (a === 'sched-edit') { 日程编辑中 = Number(b.getAttribute('data-i')); fill日程(); }
       else if (a === 'sched-save') { const i = b.getAttribute('data-i'); const d = topDoc.getElementById('mmSeD' + i), t = topDoc.getElementById('mmSeT' + i); Promise.resolve(桥.日程操作('edit', i, d && d.value, t && t.value)).then(() => { 日程编辑中 = -1; fill日程(); }); }
-      else if (a === 'pref-pm') { const k = b.getAttribute('data-k'); Promise.resolve(桥.写偏好(k, undefined)).then(() => { fill偏好(); try { topWin.toastr ? topWin.toastr.success('主动消息：' + k, '美漫 · 手机') : 0; } catch (_) { } }); }
+      else if (a === 'pref-pm') { const k = b.getAttribute('data-k'); Promise.resolve(桥.写偏好(k, undefined)).then(() => { fill偏好(); try { topWin.toastr ? topWin.toastr.success('主动消息：' + k, '漫威 · 手机') : 0; } catch (_) { } }); }
       else if (a === 'pref-cal') { Promise.resolve(桥.读偏好()).then(p => 桥.写偏好(p.pm, b.getAttribute('data-k') === '1')).then(() => fill偏好()); }
       else if (a === 'pref-arc') { Promise.resolve(桥.读偏好()).then(p => 桥.写偏好(undefined, undefined, b.getAttribute('data-k') === '1')).then(() => fill偏好()); }
       else if (a === 'pref-aifill') { Promise.resolve(桥.读偏好()).then(p => 桥.写偏好(undefined, undefined, undefined, b.getAttribute('data-k'))).then(() => fill偏好()); }
-      else if (a === 'pref-aifill-note') { try { topWin.toastr ? topWin.toastr.info('跟随酒馆＝帮填走酒馆生成管线（经过你的预设路由），会消耗正文模型配额；独立 API＝帮填单独调用，不进预设。', '美漫 · 帮填') : 0; } catch (_) { } }
+      else if (a === 'pref-aifill-note') { try { topWin.toastr ? topWin.toastr.info('跟随酒馆＝帮填走酒馆生成管线（经过你的预设路由），会消耗正文模型配额；独立 API＝帮填单独调用，不进预设。', '漫威 · 帮填') : 0; } catch (_) { } }
       else if (a === 'ph-plus') { const m = topDoc.getElementById('mmPhMedMenu'); if (m) m.style.display = m.style.display === 'block' ? 'none' : 'block'; }
       else if (a === 'ph-med') {
         const t2 = b.getAttribute('data-t');
@@ -665,7 +665,7 @@
           const m0 = topDoc.getElementById('mmPhMedMenu'); if (m0) m0.style.display = 'none';
           const 输0 = topDoc.getElementById('mmPhChatIn');
           if (输0) { 输0.placeholder = '直接说就行，比如：周六下午来修车铺取货，我请你喝一杯'; 输0.focus(); }
-          try { topWin.toastr ? topWin.toastr.info('直接打出来——对方按好感决定答不答应；说定了时间会自动记进日程。', '美漫 · 约对方') : 0; } catch (_) { }
+          try { topWin.toastr ? topWin.toastr.info('直接打出来——对方按好感决定答不答应；说定了时间会自动记进日程。', '漫威 · 约对方') : 0; } catch (_) { }
           return;
         }
         for (const pk of topDoc.querySelectorAll('#mmPhMedMenu .mm-medpick')) pk.classList.toggle('sel', pk.getAttribute('data-t') === t2);
@@ -673,7 +673,7 @@
       else if (a === 'ph-med-send') {
         const 类型 = (topDoc.querySelector('#mmPhMedMenu .mm-medpick.sel') || {}).getAttribute ? topDoc.querySelector('#mmPhMedMenu .mm-medpick.sel').getAttribute('data-t') : '';
         const 描述 = ((topDoc.getElementById('mmPhMedDesc') || {}).value || '').trim();
-        if (!类型 || !描述) { try { topWin.toastr ? topWin.toastr.info('先选图片／视频，再写一句内容说明。', '美漫 · 私信') : 0; } catch (_) { } return; }
+        if (!类型 || !描述) { try { topWin.toastr ? topWin.toastr.info('先选图片／视频，再写一句内容说明。', '漫威 · 私信') : 0; } catch (_) { } return; }
         if (!当前聊天名) return;
         待发读().then(async 待 => {
           (待[当前聊天名] = 待[当前聊天名] || []).push({ t: '[' + 类型 + '：' + 描述 + ']', m: 类型 });
@@ -681,13 +681,13 @@
           const menu = topDoc.getElementById('mmPhMedMenu'); if (menu) menu.style.display = 'none';
           const d = topDoc.getElementById('mmPhMedDesc'); if (d) d.value = '';
           fill聊天();
-          try { topWin.toastr ? topWin.toastr.info('媒体已放入待发（' + (待[当前聊天名] || []).length + ' 条）——回「消息」页点「确定发送」', '美漫 · 私信') : 0; } catch (_) { }
+          try { topWin.toastr ? topWin.toastr.info('媒体已放入待发（' + (待[当前聊天名] || []).length + ' 条）——回「消息」页点「确定发送」', '漫威 · 私信') : 0; } catch (_) { }
         });
       }
-      else if (a === 'sendall') { 确定发送(b).catch(e => { try { topWin.toastr ? topWin.toastr.warning('发送失败：' + String(e && e.message || e).slice(0, 80) + '（已放回待发）', '美漫 · 私信') : 0; } catch (_) { } }); } // v0.2.36：传入被点元素——闭包 topDoc 与可见面板可能不同步（双实例重建时序，烟雾实锤），用被点元素保证换文案命中可见横幅
+      else if (a === 'sendall') { 确定发送(b).catch(e => { try { topWin.toastr ? topWin.toastr.warning('发送失败：' + String(e && e.message || e).slice(0, 80) + '（已放回待发）', '漫威 · 私信') : 0; } catch (_) { } }); } // v0.2.36：传入被点元素——闭包 topDoc 与可见面板可能不同步（双实例重建时序，烟雾实锤），用被点元素保证换文案命中可见横幅
       else if (a === 'pend-del') { const i = Number(b.getAttribute('data-i')); const 名 = 当前聊天名; 待发读().then(待 => { const 行 = 待[名] || []; if (行[i]) { 行.splice(i, 1); if (!行.length) delete 待[名]; 待发缓存 = 待; 待发存(); } fill聊天(); }); }
       else if (a === 'clock-adj') { 时钟条开.v = !时钟条开.v; const adj = topDoc.getElementById('mmPhClockAdj'); if (adj) adj.style.display = 时钟条开.v ? 'flex' : 'none'; }
-      else if (a === 'clock-add') { const k = Number(b.getAttribute('data-k')) || 0; if (!k) return; if (!桥 || !桥.拨时钟) { try { topWin.toastr ? topWin.toastr.warning('引擎桥未就绪，稍后再试。', '美漫 · 改时间') : 0; } catch (_) { } return; } Promise.resolve(桥.拨时钟(k >= 1440 ? { 加天: k / 1440 } : { 加分: k })).then(r => { fill世界(); if (r && r.err) { try { topWin.toastr ? topWin.toastr.warning(r.err, '美漫 · 改时间') : 0; } catch (_) { } return; } try { topWin.toastr ? topWin.toastr.success('游戏时间已改为 ' + ((r && r.显示) || '?'), '美漫 · 改时间') : 0; } catch (_) { } }); }
+      else if (a === 'clock-add') { const k = Number(b.getAttribute('data-k')) || 0; if (!k) return; if (!桥 || !桥.拨时钟) { try { topWin.toastr ? topWin.toastr.warning('引擎桥未就绪，稍后再试。', '漫威 · 改时间') : 0; } catch (_) { } return; } Promise.resolve(桥.拨时钟(k >= 1440 ? { 加天: k / 1440 } : { 加分: k })).then(r => { fill世界(); if (r && r.err) { try { topWin.toastr ? topWin.toastr.warning(r.err, '漫威 · 改时间') : 0; } catch (_) { } return; } try { topWin.toastr ? topWin.toastr.success('游戏时间已改为 ' + ((r && r.显示) || '?'), '漫威 · 改时间') : 0; } catch (_) { } }); }
     } catch (e) { console.warn(TAG, 'click 处理', e); }
   };
   function 收起() { root.style.display = 'none'; }
@@ -758,7 +758,7 @@
       if (输) 输.value = '';
       待发存();
       fill聊天();
-      try { topWin.toastr ? topWin.toastr.info('已放入待发（' + (待[当前聊天名] || []).length + ' 条）——回「消息」页点「确定发送」', '美漫 · 私信') : 0; } catch (_) { }
+      try { topWin.toastr ? topWin.toastr.info('已放入待发（' + (待[当前聊天名] || []).length + ' 条）——回「消息」页点「确定发送」', '漫威 · 私信') : 0; } catch (_) { }
     });
   }
   // ---------- v0.2.12 待发箱（批条 outbox 同构） ----------
@@ -791,12 +791,12 @@
   let 待发渲染序 = 0;
   let 群发中 = false;
   async function 确定发送(横0传入) {
-    if (群发中 || topWin.__mmPhone群发中) { try { topWin.toastr ? topWin.toastr.info('正在发送…', '美漫 · 私信') : 0; } catch (_) { } return; } // v0.2.37：重入闸读全局标志——双实例各自闭包旗＝两边各发一遍（军规131 面板层变体实锤）
+    if (群发中 || topWin.__mmPhone群发中) { try { topWin.toastr ? topWin.toastr.info('正在发送…', '漫威 · 私信') : 0; } catch (_) { } return; } // v0.2.37：重入闸读全局标志——双实例各自闭包旗＝两边各发一遍（军规131 面板层变体实锤）
     const 桥 = topWin.__mmPhone桥;
-    if (!桥 || !桥.发私信) { try { topWin.toastr ? topWin.toastr.warning('手机引擎还没就绪——等几秒再点，或把面板收起重开。', '美漫 · 私信') : 0; } catch (_) { } return; } // v0.2.34：静默 return 改提示（修复②）
+    if (!桥 || !桥.发私信) { try { topWin.toastr ? topWin.toastr.warning('手机引擎还没就绪——等几秒再点，或把面板收起重开。', '漫威 · 私信') : 0; } catch (_) { } return; } // v0.2.34：静默 return 改提示（修复②）
     const 待 = await 待发读();
     const 名单 = Object.keys(待).filter(k => (待[k] || []).length);
-    if (!名单.length) { try { topWin.toastr ? topWin.toastr.info('队列为空', '美漫 · 私信') : 0; } catch (_) { } return; }
+    if (!名单.length) { try { topWin.toastr ? topWin.toastr.info('队列为空', '漫威 · 私信') : 0; } catch (_) { } return; }
     群发中 = true; topWin.__mmPhone群发中 = true; // v0.2.37：双实例共享发送态
     try { const 横0 = 横0传入 || topDoc.querySelector('#mmPhInbox [data-ph-a="sendall"]'); if (横0 && 横0.isConnected) { const 徽 = 横0.querySelector('span'); 横0.innerHTML = (徽 ? 徽.outerHTML : '') + '📨 发送中…（限速排队，别急着再点）'; } else { try { fill消息(); } catch (_) { } } } catch (_) { } // v0.2.36：优先被点元素＋ isConnected 校验，失效回退 fill消息
     try { fill消息(); } catch (_) { }
@@ -815,7 +815,7 @@
     待发缓存 = 待; await 待发存();
     } finally { 群发中 = false; topWin.__mmPhone群发中 = false; } // v0.2.37：全局态同步释放
     fill消息(); fill聊天(); 刷角标();
-    try { topWin.toastr ? topWin.toastr[失败.length ? 'warning' : 'success'](失败.length ? '已发 ' + 成功 + ' 人；失败（已放回待发）：' + 失败.join('、') : '📨 已发出，等他们回复…', '美漫 · 私信') : 0; } catch (_) { }
+    try { topWin.toastr ? topWin.toastr[失败.length ? 'warning' : 'success'](失败.length ? '已发 ' + 成功 + ' 人；失败（已放回待发）：' + 失败.join('、') : '📨 已发出，等他们回复…', '漫威 · 私信') : 0; } catch (_) { }
   }
   // Enter 发送（Shift+Enter 换行）
   topDoc.addEventListener('keydown', ev => {
@@ -1117,7 +1117,7 @@
       if (!c || !c.characters) return true;
       const cur = c.characters[c.characterId];
       if (!cur) return false;
-      return cur.name === '美漫大世界' || cur.avatar === '美漫大世界.png';
+      return cur.name === '漫威大世界' || cur.avatar === '漫威大世界.png';
     } catch (_) { return true; }
   };
   const __切卡自守 = () => {
